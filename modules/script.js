@@ -1,32 +1,120 @@
-const r_filter = document.querySelector("#region-filter");
-const country_card = document.querySelector("#country-card");
-const api_url = "https://api.restcountries.com/countries/v5"
-const api_key = "rc_live_010c0df9fd884797bf3f7d73f07f441a";
 
+const api_url = "https://countries.dev/countries";
+
+const filters = document.querySelector("#region-filter");
+const country_card = document.querySelector("#country-card");
+const search_input = document.querySelector("#search-input");
+const load_content = document.querySelector("#load-more");
+const loading = document.querySelector("#loading");
+const err = document.querySelector("#err");
+
+let country_data = [];
+let filtered_data = [];
+
+let current_index = 0;
+const limit = 12;
+
+async function filter(type) {
+
+    let matched = country_data;
+
+    if (type !== "all") {
+        matched = matched.filter(ele =>
+            ele.region?.toLowerCase() === type.toLowerCase()
+        );
+    }
+
+    const search_value = search_input.value.trim().toLowerCase();
+
+    if (search_value !== "") {
+        matched = matched.filter(ele =>
+            ele.name.toLowerCase().includes(search_value)
+        );
+    }
+
+    filtered_data = matched;
+
+    country_card.innerHTML = "";
+
+    current_index = 0;
+
+    homepage_batch();
+}
+
+function search_country() {
+    filter(filters.value);
+}
+
+search_input.addEventListener("input", () => {
+    search_country();
+});
+
+filters.addEventListener("change", () => {
+    filter(filters.value);
+});
+
+load_content.addEventListener("click", () => {
+    homepage_batch();
+});
 
 async function fetch_data() {
 
-    const params = {
-        limit : 12,
-        offset : 0,
-        pretty : 1
+    try {
+
+        loading.classList.remove("hidden");
+        err.textContent = "";
+
+        const response = await axios.get(api_url);
+
+        const data = response.data;
+
+        console.log(data);
+
+        country_data = data;
+
+        filter("all");
+
+    } catch (error) {
+
+        console.error("API Error:", error);
+
+        err.textContent = "Unable to load countries.";
+
+    } finally {
+
+        loading.classList.add("hidden");
+
     }
-    const response = await axios.get(api_url,{
-        params: params,
-        headers:{ 'Authorization': `Bearer ${api_key}`}
+}
+
+function homepage_batch() {
+
+    const batch = filtered_data.slice(
+        current_index,
+        current_index + limit
+    );
+
+    batch.forEach((element) => {
+
+        card_layout(
+            element.name,
+            element.flags?.svg,
+            element
+        );
+
     });
 
-    const data = response.data.data;
+    current_index += batch.length;
 
-    console.log(data);
+    if (current_index >= filtered_data.length) {
 
-    data.objects.forEach((country) => {
-            card_layout(
-                country.names.common,
-                country.flag.url_svg,
-                country
-            );
-        });
+        load_content.style.display = "none";
+
+    } else {
+
+        load_content.style.display = "inline-block";
+
+    }
 }
 
 function card_layout(name, image, country) {
@@ -52,7 +140,7 @@ function card_layout(name, image, country) {
 
             <p class="mt-2">
                 <strong>Capital:</strong>
-                ${country.capitals?.[0]?.name || "N/A"}
+                ${country.capital || "N/A"}
             </p>
 
             <p class="mt-2">
@@ -67,4 +155,3 @@ function card_layout(name, image, country) {
 }
 
 fetch_data();
-
