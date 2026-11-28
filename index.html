@@ -7,7 +7,78 @@
   <title>Country-Explorer</title>
 </head>
 <body>
-  <h1>Hello</h1>
-  <script src="./modules/script.js"></script>
+  <header></header>
+  <main>
+    <!-- <section>
+
+        <form>
+            <label>Filter</label>
+            <select id="region-filter">
+                <option value="all">All</option>
+                <option value="asia">Asia</option>
+                <option value="africa">Africa</option>
+                <option value="europe">Europe</option>
+                <option value="americas">Americas</option>
+                <option value="antarctic">Antarctic</option>
+                <option value="oceania">Oceania</option>
+            </select>
+        </form>
+    </section>
+    <section>
+            <p id="err"></p>
+            <div id="country-card">
+            </div>
+            <button id="load-more">Load More</button>
+    </section> -->
+
+    <section class="container-main py-10">
+
+    <div class="mb-8">
+        <h1 class="page-title">Explore Countries</h1>
+        <p class="page-description">
+            Discover countries around the world.
+        </p>
+    </div>
+
+    <!-- Region Filter -->
+    <div class="mb-8">
+        <label for="region-filter">Filter by Region</label>
+
+        <select id="region-filter" class="input-field">
+            <option value="all">All Regions</option>
+            <option value="asia">Asia</option>
+            <option value="africa">Africa</option>
+            <option value="europe">Europe</option>
+            <option value="americas">Americas</option>
+            <option value="antarctic">Antarctic</option>
+            <option value="oceania">Oceania</option>
+        </select>
+    </div>
+
+    <!-- Error Message -->
+    <p id="err" class="text-center text-red-600 mb-5"></p>
+
+    <!-- Country Cards -->
+    <div
+        id="country-card"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+    ></div>
+
+    <!-- Loading -->
+    <p id="loading" class="text-center py-8 hidden">
+        Loading countries...
+    </p>
+
+    <!-- Load More -->
+    <div class="text-center mt-10">
+        <button id="load-more" class="btn-primary hidden">
+            Load More
+        </button>
+    </div>
+
+</section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script type="module" src="./modules/script.js"></script>
 </body>
 </html>
