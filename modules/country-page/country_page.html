@@ -1,0 +1,69 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../../src/output.css" rel="stylesheet">
+    <title>Country Details</title>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+
+        <a href="../../index.html" class="inline-block bg-slate-800 px-5 py-3 rounded-md mb-12">
+            ← Back
+        </a>
+
+        <p id="loading" class="text-center py-10">Loading country details...</p>
+
+        <p id="error" class="text-red-400 text-center"></p>
+
+        <section id="country-details" class="hidden grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+            <div>
+                <img
+                    id="country-flag"
+                    src=""
+                    alt="Country flag"
+                    class="w-full h-64 object-contain"
+                >
+            </div>
+
+            <div>
+                <h2 id="country-name" class="text-3xl font-bold mb-6"></h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+                    <div class="space-y-3">
+                        <p><strong>Native Name:</strong> <span id="native-name"></span></p>
+                        <p><strong>Population:</strong> <span id="population"></span></p>
+                        <p><strong>Region:</strong> <span id="region"></span></p>
+                        <p><strong>Sub Region:</strong> <span id="subregion"></span></p>
+                        <p><strong>Capital:</strong> <span id="capital"></span></p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p><strong>Top Level Domain:</strong> <span id="domain"></span></p>
+                        <p><strong>Currencies:</strong> <span id="currencies"></span></p>
+                        <p><strong>Languages:</strong> <span id="languages"></span></p>
+                    </div>
+
+                </div>
+
+                <div class="mt-12">
+                    <h3 class="font-bold mb-4">Border Countries:</h3>
+                    <div id="borders" class="flex flex-wrap gap-3"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="country_page.js"></script>
+
+</body>
+</html>
