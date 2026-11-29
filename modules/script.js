@@ -100,6 +100,7 @@ function homepage_batch() {
             element.name,
             element.flags?.svg,
             element
+
         );
 
     });
@@ -117,20 +118,20 @@ function homepage_batch() {
     }
 }
 
-function card_layout(name, image, country) {
+function card_layout(name,image,country) {
 
     const card = document.createElement("div");
 
     card.className = "card card-hover";
 
     card.innerHTML = `
-        <a href="./modules/country-page/country_page.html?q=${encodeURIComponent(name)}">
+    <a href="./modules/country_page.html?q=${name}"style="cursor: pointer" >
             <img
                 src="${image || ""}"
                 alt="${name} flag"
                 class="country-flag"
             >
-        </a>
+            </a>
 
         <div class="mt-4">
 
@@ -140,12 +141,22 @@ function card_layout(name, image, country) {
 
             <p class="mt-2">
                 <strong>Capital:</strong>
-                ${country.capital || "N/A"}
+                ${country?.capital || "N/A"}
             </p>
 
             <p class="mt-2">
                 <strong>Region:</strong>
                 ${country.region || "N/A"}
+            </p>
+
+            <p class="mt-2">
+                <strong>Population:</strong>
+                ${country.population || "N/A"}
+            </p>
+
+            <p class="mt-2">
+                <strong>Languages:</strong>
+                ${country.languages?.map(language => language.name).join(", ") || "N/A"}
             </p>
 
         </div>
